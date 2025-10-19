@@ -168,6 +168,23 @@ pip install -r requirements.txt --upgrade
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
 
+## 🏢 **Integração Backstage**
+
+O projeto inclui configuração completa para [Backstage](https://backstage.io/):
+
+- **📋 Catalog**: Componente registrado com metadados completos
+- **🔗 Dependencies**: Mapeamento automático de dependências
+- **📚 TechDocs**: Documentação integrada ao portal
+- **🏷️ Tags**: python, streamlit, github-api, analytics, dashboard
+
+**Registrar no Backstage:**
+```yaml
+# URL do catalog-info.yaml
+https://github.com/aloula/github_analytics/blob/main/catalog-info.yaml
+```
+
+📖 **Guia completo:** [docs/BACKSTAGE.md](docs/BACKSTAGE.md)
+
 ---
 
 **🚀 Pronto para começar?** Execute `./setup.sh` e comece a analisar seus repositórios GitHub! 

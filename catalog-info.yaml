@@ -1,0 +1,87 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: github-analytics
+  title: GitHub Analytics Dashboard
+  description: Sistema de análise e visualização de dados do GitHub com dashboard interativo
+  annotations:
+    github.com/project-slug: aloula/github_analytics
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/source-location: url:https://github.com/aloula/github_analytics
+  tags:
+    - python
+    - streamlit
+    - github-api
+    - analytics
+    - dashboard
+    - postgresql
+    - docker
+    - mcp-server
+  links:
+    - url: https://github.com/aloula/github_analytics
+      title: Repositório GitHub
+      icon: github
+    - url: http://localhost:8501
+      title: Dashboard Local
+      icon: dashboard
+    - url: ./docs/README.md
+      title: Documentação
+      icon: docs
+spec:
+  type: service
+  lifecycle: development
+  owner: aloula
+  system: analytics-platform
+  dependsOn:
+    - resource:postgresql-database
+    - resource:github-api
+  providesApis:
+    - github-analytics-mcp
+  consumesApis:
+    - github-rest-api
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: postgresql-database
+  title: PostgreSQL Database
+  description: Banco de dados PostgreSQL para armazenar dados de análise do GitHub
+  annotations:
+    github.com/project-slug: aloula/github_analytics
+spec:
+  type: database
+  owner: aloula
+  system: analytics-platform
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: github-analytics-mcp
+  title: GitHub Analytics MCP Server
+  description: Model Context Protocol server para análise de dados do GitHub
+  annotations:
+    github.com/project-slug: aloula/github_analytics
+spec:
+  type: grpc
+  lifecycle: development
+  owner: aloula
+  system: analytics-platform
+  definition: |
+    # MCP Server para GitHub Analytics
+    Servidor que implementa o Model Context Protocol para fornecer:
+    - Análise de repositórios GitHub
+    - Métricas de contribuidores
+    - Relatórios de atividade
+    - Visualizações de dados
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: analytics-platform
+  title: Analytics Platform
+  description: Plataforma de análise e visualização de dados
+spec:
+  owner: aloula

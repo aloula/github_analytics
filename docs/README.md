@@ -29,6 +29,10 @@ Bem-vindo à documentação completa do GitHub Analytics Dashboard!
 - **[MCP Usage](MCP_USAGE.md)** - Documentação técnica do servidor MCP
 - **[Exemplos Práticos](EXAMPLES.md)** - Casos de uso reais do sistema
 
+### 🏢 **Integração e DevOps**
+- **[Backstage](BACKSTAGE.md)** - Configuração do portal de desenvolvedores
+- **[Troubleshooting](TROUBLESHOOTING.md)** - Solução de problemas comuns
+
 ### 🌐 **Interface e Dashboard**
 - **[Streamlit Guide](README_STREAMLIT.md)** - Guia completo do dashboard web
 - **[Troubleshooting](TROUBLESHOOTING.md)** - Soluções para problemas comuns
